@@ -1,9 +1,17 @@
-import { useState, useCallback } from "react";
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowOutward } from "react-icons/md";
 
-const patents = [
+interface Patent {
+  title: string;
+  inventors: string;
+  patentNumber: string;
+  year: string;
+  description: string;
+  image?: string;
+  link?: string;
+}
+
+const patents: Patent[] = [
   {
     title:
       "Violence Detection: Improved AI/ML Approach for Real-Time CCTV Monitoring",
@@ -18,109 +26,57 @@ const patents = [
 ];
 
 const Patents = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
-  );
-
-  const goToPrev = useCallback(() => {
-    const newIndex = currentIndex === 0 ? patents.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex = currentIndex === patents.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
   return (
     <div className="work-section" id="patents">
       <div className="work-container section-container">
         <h2>
-          Patents <span>& Innovations</span>
+          Patents <span>&amp; Innovations</span>
         </h2>
 
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous patent"
-            data-cursor="disable"
-          >
-            <MdArrowBack />
-          </button>
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next patent"
-            data-cursor="disable"
-          >
-            <MdArrowForward />
-          </button>
+        <div className="patents-grid">
+          {patents.map((pat, index) => (
+            <article className="project-card patent-card" key={pat.title}>
+              <div className="patent-card-content">
+                <div className="project-card-top">
+                  <div className="project-card-header">
+                    <span className="project-number">0{index + 1}</span>
+                    {pat.link && (
+                      <a
+                        className="project-link-btn"
+                        href={pat.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${pat.title}`}
+                        data-cursor="disable"
+                      >
+                        <MdArrowOutward />
+                      </a>
+                    )}
+                  </div>
 
-          {/* Slides */}
-          <div className="carousel-track-container">
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {patents.map((pat, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-content">
-                    <div className="carousel-info">
-                      <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
-                      </div>
-                      <div className="carousel-details">
-                        <h4>{pat.title}</h4>
-                        <p className="carousel-category">{pat.inventors}</p>
-                        <p className="carousel-desc-text">{pat.description}</p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Patent Number & Year</span>
-                          <p>
-                            {pat.patentNumber} ({pat.year})
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage
-                        image={pat.image}
-                        alt={pat.title}
-                        link={pat.link}
-                      />
-                    </div>
+                  <div className="project-card-body">
+                    <h4>{pat.title}</h4>
+                    <p className="project-category">{pat.inventors}</p>
+                    <p className="project-desc">{pat.description}</p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {patents.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${
-                  index === currentIndex ? "carousel-dot-active" : ""
-                }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to patent ${index + 1}`}
-                data-cursor="disable"
-              />
-            ))}
-          </div>
+                <div className="project-card-footer">
+                  <span className="tools-label">Patent Number &amp; Year</span>
+                  <div className="project-tags">
+                    <span className="project-tag">{pat.patentNumber}</span>
+                    <span className="project-tag">{pat.year}</span>
+                  </div>
+                </div>
+              </div>
+
+              {pat.image && (
+                <div className="patent-image-wrap">
+                  <img src={pat.image} alt={pat.title} />
+                </div>
+              )}
+            </article>
+          ))}
         </div>
       </div>
     </div>

@@ -21,6 +21,258 @@
   margin: auto;
 }
 
+.work-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+
+.work-header-row h2 {
+  margin-bottom: 0;
+}
+
+.projects-scroll-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.projects-scroll-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #eae5ec;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.projects-scroll-btn:hover {
+  background: rgba(94, 234, 212, 0.15);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+}
+
+/* ── Horizontal Side-Scroll Projects ── */
+.projects-scroll {
+  display: flex;
+  gap: 28px;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 45px 0;
+  border-top: 1px solid #363636;
+  border-bottom: 1px solid #363636;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.projects-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-scroll .project-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+/* ── Featured Projects & Publications Grid ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  width: 100%;
+  padding: 45px 0;
+  border-top: 1px solid #363636;
+  border-bottom: 1px solid #363636;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+  box-sizing: border-box;
+}
+
+.project-card:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  background: rgba(94, 234, 212, 0.04);
+  transform: translateY(-4px);
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.project-number {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 600;
+  opacity: 0.3;
+}
+
+.project-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #eae5ec;
+  font-size: 20px;
+  transition: all 0.25s ease;
+}
+
+.project-link-btn:hover {
+  background: rgba(94, 234, 212, 0.15);
+  border-color: var(--accentColor);
+  color: var(--accentColor);
+}
+
+.project-card-body h4 {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+}
+
+.project-category {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--accentColor);
+  margin: 0 0 16px 0;
+}
+
+.project-desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.project-card-footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-card-footer .tools-label {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.65;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.project-tag {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 4px 11px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+
+.project-meta-text {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #cbd5e1;
+  margin: 8px 0 0 0;
+}
+
+.publication-image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.publication-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.patents-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  padding: 45px 0;
+  border-top: 1px solid #363636;
+  border-bottom: 1px solid #363636;
+}
+
+.project-card.project-slide-card,
+.project-card.patent-card {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 36px;
+  align-items: center;
+}
+
+.patent-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.project-side-image-wrap,
+.patent-image-wrap {
+  width: 100%;
+  height: 320px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-side-image-wrap img,
+.patent-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* ── Carousel ── */
 .carousel-wrapper {
   position: relative;
@@ -257,6 +509,47 @@
     font-size: 50px;
   }
 
+  .projects-grid {
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  .projects-scroll {
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  .projects-scroll .project-card {
+    flex: 0 0 100%;
+  }
+
+  .patents-grid {
+    padding: 36px 0;
+  }
+
+  .project-card.project-slide-card,
+  .project-card.patent-card {
+    grid-template-columns: 1fr 260px;
+    gap: 28px;
+  }
+
+  .project-side-image-wrap,
+  .patent-image-wrap {
+    height: 260px;
+  }
+
+  .project-card {
+    padding: 26px;
+  }
+
+  .project-number {
+    font-size: 40px;
+  }
+
+  .project-card-body h4 {
+    font-size: 24px;
+  }
+
   .carousel-details h4 {
     font-size: 22px;
   }
@@ -315,6 +608,62 @@
   .work-section h2 {
     font-size: 40px;
     margin-bottom: 30px;
+  }
+
+  .work-header-row {
+    margin-bottom: 30px;
+  }
+
+  .work-header-row h2 {
+    margin-bottom: 0;
+  }
+
+  .projects-scroll-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .projects-scroll {
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .projects-scroll .project-card {
+    flex: 0 0 100%;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 0;
+  }
+
+  .patents-grid {
+    padding: 28px 0;
+  }
+
+  .project-card.project-slide-card,
+  .project-card.patent-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .project-side-image-wrap,
+  .patent-image-wrap {
+    height: 240px;
+  }
+
+  .project-card {
+    padding: 22px;
+  }
+
+  .project-number {
+    font-size: 34px;
+  }
+
+  .project-card-body h4 {
+    font-size: 20px;
   }
 
   .carousel-number h3 {

@@ -1,224 +1,177 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
+import Marquee from "react-fast-marquee";
 import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+  MdCode,
+  MdDns,
+  MdWeb,
+  MdStorage,
+  MdCloud,
+  MdPsychology,
+} from "react-icons/md";
+import "./styles/TechStack.css";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/python.jpg",
-  "/images/pytorch.png",
-  "/images/opencv.png",
-  "/images/pandas.png",
-  "/images/numpy.png",
-  "/images/scikit.png",
-  "/images/jupyter.png",
-  "/images/git.png",
-  "/images/docker.png",
-  "/images/aws.jpg",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/sel.jpg",
-  "/images/fastapi.png",
-  "/images/react.webp",
-  "/images/javascript.webp",
-  "/images/typescript.webp",
-  "/images/node.webp",
-  "/images/express.webp",
-  "/images/sql.png",
+interface SkillItem {
+  name: string;
+  icon?: string;
+}
+
+interface SkillCategory {
+  category: string;
+  icon: JSX.Element;
+  skills: SkillItem[];
+}
+
+const marqueeTechs: SkillItem[] = [
+  { name: "Python", icon: "/images/python.jpg" },
+  { name: "FastAPI", icon: "/images/fastapi.png" },
+  { name: "React", icon: "/images/react.webp" },
+  { name: "JavaScript", icon: "/images/javascript.webp" },
+  { name: "TypeScript", icon: "/images/typescript.webp" },
+  { name: "PyTorch", icon: "/images/pytorch.png" },
+  { name: "Scikit-learn", icon: "/images/scikit.png" },
+  { name: "OpenCV", icon: "/images/opencv.png" },
+  { name: "Pandas", icon: "/images/pandas.png" },
+  { name: "NumPy", icon: "/images/numpy.png" },
+  { name: "MongoDB", icon: "/images/mongo.webp" },
+  { name: "MySQL", icon: "/images/mysql.webp" },
+  { name: "AWS", icon: "/images/aws.jpg" },
+  { name: "Docker", icon: "/images/docker.png" },
+  { name: "Git", icon: "/images/git.png" },
+  { name: "SQL", icon: "/images/sql.png" },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
-
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
-
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
-
-  return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
+const skillCategories: SkillCategory[] = [
+  {
+    category: "Languages & Core",
+    icon: <MdCode />,
+    skills: [
+      { name: "Python", icon: "/images/python.jpg" },
+      { name: "Java" },
+      { name: "JavaScript", icon: "/images/javascript.webp" },
+      { name: "SQL", icon: "/images/sql.png" },
+      { name: "OOP" },
+      { name: "Data Structures & Algorithms" },
+    ],
+  },
+  {
+    category: "Backend & Systems",
+    icon: <MdDns />,
+    skills: [
+      { name: "FastAPI", icon: "/images/fastapi.png" },
+      { name: "REST APIs" },
+      { name: "Microservices & Architecture" },
+      { name: "Debugging & Troubleshooting" },
+    ],
+  },
+  {
+    category: "Frontend Development",
+    icon: <MdWeb />,
+    skills: [
+      { name: "React", icon: "/images/react.webp" },
+      { name: "JavaScript", icon: "/images/javascript.webp" },
+      { name: "TypeScript", icon: "/images/typescript.webp" },
+      { name: "Responsive UI" },
+    ],
+  },
+  {
+    category: "Databases & Storage",
+    icon: <MdStorage />,
+    skills: [
+      { name: "MySQL", icon: "/images/mysql.webp" },
+      { name: "MongoDB", icon: "/images/mongo.webp" },
+      { name: "Supabase" },
+      { name: "Relational & NoSQL" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    icon: <MdCloud />,
+    skills: [
+      { name: "AWS", icon: "/images/aws.jpg" },
+      { name: "AWS EC2" },
+      { name: "Google Cloud (GCP)" },
+      { name: "Git", icon: "/images/git.png" },
+      { name: "GitLab" },
+      { name: "Docker", icon: "/images/docker.png" },
+    ],
+  },
+  {
+    category: "AI, ML & NLP",
+    icon: <MdPsychology />,
+    skills: [
+      { name: "Hugging Face Transformers" },
+      { name: "PyTorch", icon: "/images/pytorch.png" },
+      { name: "TensorFlow" },
+      { name: "Scikit-learn", icon: "/images/scikit.png" },
+      { name: "OpenCV", icon: "/images/opencv.png" },
+      { name: "Pandas", icon: "/images/pandas.png" },
+      { name: "NumPy", icon: "/images/numpy.png" },
+      { name: "spaCy & NLTK" },
+    ],
+  },
+];
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
-  }, []);
-
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack-section" id="techstack">
+      <div className="techstack-container section-container">
+        <div className="techstack-header">
+          <h2>
+            My <span>Tech Stack</span>
+          </h2>
+          <p className="techstack-subtitle">
+            Core languages, backend frameworks, cloud infrastructure, and
+            applied AI/NLP tools I build production systems with.
+          </p>
+        </div>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
+        <div className="techstack-marquee-wrap">
+          <Marquee speed={38} gradient={false} pauseOnHover>
+            {marqueeTechs.map((tech) => (
+              <div className="techstack-marquee-item" key={tech.name}>
+                {tech.icon && (
+                  <span className="techstack-logo-badge">
+                    <img src={tech.icon} alt={tech.name} />
+                  </span>
+                )}
+                <span>{tech.name}</span>
+              </div>
+            ))}
+          </Marquee>
+        </div>
+
+        <div className="techstack-grid">
+          {skillCategories.map((cat) => (
+            <div className="techstack-card" key={cat.category}>
+              <div>
+                <div className="techstack-card-head">
+                  <div className="techstack-card-title-group">
+                    <span className="techstack-cat-icon">{cat.icon}</span>
+                    <h3>{cat.category}</h3>
+                  </div>
+                  <span className="techstack-count-pill">
+                    {cat.skills.length}
+                  </span>
+                </div>
+
+                <div className="techstack-pills">
+                  {cat.skills.map((skill) => (
+                    <span className="techstack-pill" key={skill.name}>
+                      {skill.icon && (
+                        <img
+                          className="techstack-pill-icon"
+                          src={skill.icon}
+                          alt={skill.name}
+                        />
+                      )}
+                      <span>{skill.name}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+        </div>
+      </div>
     </div>
   );
 };
