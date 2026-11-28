@@ -1,11 +1,11 @@
 import Marquee from "react-fast-marquee";
 import {
   MdCode,
-  MdDns,
-  MdWeb,
+  MdSecurity,
+  MdHub,
   MdStorage,
   MdCloud,
-  MdPsychology,
+  MdVerified,
 } from "react-icons/md";
 import "./styles/TechStack.css";
 
@@ -21,65 +21,69 @@ interface SkillCategory {
 }
 
 const marqueeTechs: SkillItem[] = [
-  { name: "Python", icon: "/images/python.jpg" },
-  { name: "FastAPI", icon: "/images/fastapi.png" },
-  { name: "React", icon: "/images/react.webp" },
+  { name: "Java" },
   { name: "JavaScript", icon: "/images/javascript.webp" },
-  { name: "TypeScript", icon: "/images/typescript.webp" },
-  { name: "PyTorch", icon: "/images/pytorch.png" },
-  { name: "Scikit-learn", icon: "/images/scikit.png" },
-  { name: "OpenCV", icon: "/images/opencv.png" },
-  { name: "Pandas", icon: "/images/pandas.png" },
-  { name: "NumPy", icon: "/images/numpy.png" },
-  { name: "MongoDB", icon: "/images/mongo.webp" },
+  { name: "Spring Boot" },
+  { name: "Node.js" },
+  { name: "React", icon: "/images/react.webp" },
+  { name: "OAuth 2.0 / OIDC" },
+  { name: "MCP" },
   { name: "MySQL", icon: "/images/mysql.webp" },
+  { name: "MongoDB", icon: "/images/mongo.webp" },
   { name: "AWS", icon: "/images/aws.jpg" },
   { name: "Docker", icon: "/images/docker.png" },
   { name: "Git", icon: "/images/git.png" },
-  { name: "SQL", icon: "/images/sql.png" },
+  { name: "PyTorch", icon: "/images/pytorch.png" },
+  { name: "Scikit-learn", icon: "/images/scikit.png" },
+  { name: "OpenCV", icon: "/images/opencv.png" },
+  { name: "JUnit 5" },
 ];
 
 const skillCategories: SkillCategory[] = [
   {
-    category: "Languages & Core",
+    category: "Languages & Backend",
     icon: <MdCode />,
     skills: [
-      { name: "Python", icon: "/images/python.jpg" },
       { name: "Java" },
       { name: "JavaScript", icon: "/images/javascript.webp" },
-      { name: "SQL", icon: "/images/sql.png" },
-      { name: "OOP" },
-      { name: "Data Structures & Algorithms" },
-    ],
-  },
-  {
-    category: "Backend & Systems",
-    icon: <MdDns />,
-    skills: [
-      { name: "FastAPI", icon: "/images/fastapi.png" },
+      { name: "Spring Boot" },
+      { name: "Node.js" },
       { name: "REST APIs" },
-      { name: "Microservices & Architecture" },
-      { name: "Debugging & Troubleshooting" },
+      { name: "HTTP / HTTPS / TCP/IP / JSON" },
     ],
   },
   {
-    category: "Frontend Development",
-    icon: <MdWeb />,
+    category: "Identity & Access (IAM)",
+    icon: <MdSecurity />,
     skills: [
-      { name: "React", icon: "/images/react.webp" },
-      { name: "JavaScript", icon: "/images/javascript.webp" },
-      { name: "TypeScript", icon: "/images/typescript.webp" },
-      { name: "Responsive UI" },
+      { name: "OAuth 2.0" },
+      { name: "OpenID Connect (OIDC)" },
+      { name: "IAM" },
+      { name: "Authentication" },
+      { name: "Authorization" },
     ],
   },
   {
-    category: "Databases & Storage",
+    category: "AI Integration & ML/NLP",
+    icon: <MdHub />,
+    skills: [
+      { name: "Model Context Protocol (MCP)" },
+      { name: "MCP Server Integration" },
+      { name: "Hugging Face Transformers" },
+      { name: "PyTorch", icon: "/images/pytorch.png" },
+      { name: "TensorFlow" },
+      { name: "Scikit-learn", icon: "/images/scikit.png" },
+      { name: "OpenCV", icon: "/images/opencv.png" },
+      { name: "NLTK & spaCy" },
+    ],
+  },
+  {
+    category: "Frontend & Databases",
     icon: <MdStorage />,
     skills: [
+      { name: "React", icon: "/images/react.webp" },
       { name: "MySQL", icon: "/images/mysql.webp" },
       { name: "MongoDB", icon: "/images/mongo.webp" },
-      { name: "Supabase" },
-      { name: "Relational & NoSQL" },
     ],
   },
   {
@@ -90,22 +94,22 @@ const skillCategories: SkillCategory[] = [
       { name: "AWS EC2" },
       { name: "Google Cloud (GCP)" },
       { name: "Git", icon: "/images/git.png" },
-      { name: "GitLab" },
+      { name: "Jenkins" },
+      { name: "GitHub Actions" },
+      { name: "Maven" },
       { name: "Docker", icon: "/images/docker.png" },
     ],
   },
   {
-    category: "AI, ML & NLP",
-    icon: <MdPsychology />,
+    category: "Testing & Quality",
+    icon: <MdVerified />,
     skills: [
-      { name: "Hugging Face Transformers" },
-      { name: "PyTorch", icon: "/images/pytorch.png" },
-      { name: "TensorFlow" },
-      { name: "Scikit-learn", icon: "/images/scikit.png" },
-      { name: "OpenCV", icon: "/images/opencv.png" },
-      { name: "Pandas", icon: "/images/pandas.png" },
-      { name: "NumPy", icon: "/images/numpy.png" },
-      { name: "spaCy & NLTK" },
+      { name: "JUnit 5" },
+      { name: "Mockito" },
+      { name: "REST Assured" },
+      { name: "Postman" },
+      { name: "API & Integration Testing" },
+      { name: "Functional & Regression Testing" },
     ],
   },
 ];
@@ -119,8 +123,8 @@ const TechStack = () => {
             My <span>Tech Stack</span>
           </h2>
           <p className="techstack-subtitle">
-            Core languages, backend frameworks, cloud infrastructure, and
-            applied AI/NLP tools I build production systems with.
+            Backend engineering, identity &amp; access management, automated
+            quality engineering, cloud DevOps, and AI/MCP integration.
           </p>
         </div>
 

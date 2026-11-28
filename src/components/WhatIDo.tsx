@@ -8,19 +8,23 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const containers = containerRef.current.filter(
+      (container): container is HTMLDivElement => container !== null
+    );
+    const listeners: Array<{ el: HTMLDivElement; fn: () => void }> = [];
+
     if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
+      containers.forEach((container) => {
+        container.classList.remove("what-noTouch");
+        const fn = () => handleClick(container);
+        container.addEventListener("click", fn);
+        listeners.push({ el: container, fn });
       });
     }
+
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      listeners.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
     };
   }, []);
@@ -87,26 +91,25 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>SOFTWARE ENGINEERING</h3>
-              <h4>Robust, Scalable Architecture</h4>
+              <h3>BACKEND &amp; IAM SYSTEMS</h3>
+              <h4>Spring Boot, Identity &amp; Quality</h4>
               <p>
-                Building reliable backend services, high-performance REST APIs,
-                and responsive full-stack applications. Strong foundation in
-                object-oriented programming, data structures, relational/NoSQL
-                databases, and modern cloud deployment.
+                Building scalable backend services and REST APIs with Java,
+                JavaScript, Spring Boot, and Node.js. Experienced in OAuth 2.0,
+                OIDC, IAM workflows, automated testing, and CI/CD pipelines.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Python</div>
                 <div className="what-tags">Java</div>
-                <div className="what-tags">FastAPI</div>
-                <div className="what-tags">React</div>
+                <div className="what-tags">JavaScript</div>
+                <div className="what-tags">Spring Boot</div>
+                <div className="what-tags">Node.js</div>
+                <div className="what-tags">OAuth 2.0 / OIDC</div>
+                <div className="what-tags">IAM</div>
                 <div className="what-tags">REST APIs</div>
-                <div className="what-tags">MySQL</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">Supabase</div>
-                <div className="what-tags">AWS</div>
-                <div className="what-tags">Git</div>
+                <div className="what-tags">JUnit 5 / Mockito</div>
+                <div className="what-tags">Jenkins</div>
+                <div className="what-tags">GitHub Actions</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -130,25 +133,24 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>APPLIED AI & NLP</h3>
-              <h4>Intelligent Systems & Inference</h4>
+              <h3>AI, MCP &amp; APPLIED ML</h3>
+              <h4>Tool Integration &amp; NLP Pipelines</h4>
               <p>
-                Developing and deploying practical AI/ML solutions, automated
-                NLP pipelines, and humanized content transformation models.
-                Experienced in model optimization, real-time inference, and cloud
-                deployment on AWS EC2.
+                Integrating AI applications with external tools via Model
+                Context Protocol (MCP) and building end-to-end NLP and ML
+                workflows using Hugging Face Transformers, PyTorch, and AWS EC2.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">PyTorch</div>
+                <div className="what-tags">MCP</div>
                 <div className="what-tags">Hugging Face</div>
                 <div className="what-tags">Transformers</div>
+                <div className="what-tags">PyTorch</div>
                 <div className="what-tags">TensorFlow</div>
                 <div className="what-tags">Scikit-learn</div>
                 <div className="what-tags">OpenCV</div>
-                <div className="what-tags">spaCy / NLTK</div>
+                <div className="what-tags">NLTK / spaCy</div>
                 <div className="what-tags">AWS EC2</div>
-                <div className="what-tags">ML Pipelines</div>
               </div>
               <div className="what-arrow"></div>
             </div>

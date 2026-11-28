@@ -1,4 +1,4 @@
-import { PropsWithChildren, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import About from "./About";
 import Career from "./Career";
@@ -13,12 +13,12 @@ import Work from "./Work";
 import Publications from "./Publications";
 import Patents from "./Patents";
 import TechStack from "./TechStack";
+import ResumeChatbot from "./ResumeChatbot";
 import setSplitText from "./utils/splitText";
+import { setAllTimeline, setHeroTimeline } from "./utils/GsapScroll";
 
-const MainContainer = ({ children }: PropsWithChildren) => {
-  const [isDesktopView, setIsDesktopView] = useState<boolean>(
-    window.innerWidth > 1024
-  );
+const MainContainer = () => {
+  const [, setIsDesktopView] = useState<boolean>(window.innerWidth > 1024);
 
   useEffect(() => {
     const resizeHandler = () => {
@@ -27,21 +27,33 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
     resizeHandler();
     window.addEventListener("resize", resizeHandler);
+
+    const cleanupTimelines = () => {
+      const heroCleanup = setHeroTimeline();
+      const sectionsCleanup = setAllTimeline();
+      return () => {
+        heroCleanup();
+        sectionsCleanup();
+      };
+    };
+    const revertTimelines = cleanupTimelines();
+
     return () => {
       window.removeEventListener("resize", resizeHandler);
+      revertTimelines();
     };
-  }, [isDesktopView]);
+  }, []);
 
   return (
     <div className="container-main">
       <Cursor />
       <Navbar />
       <SocialIcons />
-      {isDesktopView && children}
+      <ResumeChatbot />
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
-            <Landing>{!isDesktopView && children}</Landing>
+            <Landing />
             <About />
             <WhatIDo />
             <Experience />

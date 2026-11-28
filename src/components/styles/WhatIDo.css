@@ -35,9 +35,9 @@
 .what-box-in {
   flex-direction: column;
   height: 500px;
-  margin-left: 200px;
+  margin-left: 0;
   position: relative;
-  display: none;
+  display: flex;
 }
 .what-content {
   width: 450px;
@@ -277,7 +277,7 @@
 }
 @media only screen and (max-width: 1400px) {
   .what-box-in {
-    margin-left: 50px;
+    margin-left: 0;
   }
   .what-content {
     width: 380px;
@@ -291,11 +291,12 @@
   }
   .what-box-in {
     height: 500px;
-    margin-left: -50px;
+    margin-left: 0;
   }
   .what-content {
-    padding: 50px;
-    width: 500px;
+    padding: 40px;
+    width: 420px;
+    max-width: 100%;
   }
   .what-content p {
     font-size: 14px;

@@ -1,15 +1,15 @@
 .contact-section {
   margin: auto;
-  padding-bottom: 100px;
-  margin-top: 100px;
+  padding: 80px 0 90px;
   position: relative;
   z-index: 2;
   background-color: var(--backgroundColor);
 }
 
 .contact-section h3 {
-  font-size: 60px;
-  font-weight: 400;
+  font-size: 70px;
+  font-weight: 500;
+  line-height: 1.08;
   text-transform: uppercase;
   margin: 0;
   margin-bottom: 50px;
@@ -126,7 +126,7 @@ a.contact-social:hover {
   color: #94a3b8;
 }
 
-@media only screen and (max-width: 1600px) {
+@media only screen and (max-width: 1400px) {
   .contact-section h3 {
     font-size: 50px;
   }
@@ -138,20 +138,6 @@ a.contact-social:hover {
   a.contact-social {
     font-size: 19px;
   }
-}
-
-@media only screen and (max-width: 1300px) {
-  .contact-section h3 {
-    font-size: 40px;
-  }
-
-  .contact-box h2 {
-    font-size: 18px;
-  }
-
-  a.contact-social {
-    font-size: 18px;
-  }
 
   .contact-flex p {
     font-size: 15px;
@@ -161,7 +147,7 @@ a.contact-social:hover {
 @media only screen and (max-width: 900px) {
   .contact-flex {
     flex-direction: column;
-    gap: 35px;
+    gap: 32px;
   }
 
   .contact-flex p {
@@ -173,11 +159,22 @@ a.contact-social:hover {
   }
 
   .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
+    padding: 56px 0 60px;
   }
 
-  .contact-container {
-    width: calc(100% - 25px);
+  .contact-section h3 {
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .contact-section {
+    padding: 44px 0 56px;
+  }
+
+  .contact-section h3 {
+    font-size: 32px;
+    margin-bottom: 24px;
   }
 }

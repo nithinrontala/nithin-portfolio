@@ -202,13 +202,12 @@
 @media only screen and (max-width: 1400px) {
   .experience-section h2 {
     font-size: 50px;
-    line-height: 50px;
+    line-height: 54px;
   }
 
   .experience-info h4 {
     font-size: 22px;
-    line-height: 24px;
-    width: 180px;
+    line-height: 26px;
   }
 
   .experience-info h5 {
@@ -248,58 +247,53 @@
 }
 
 @media only screen and (max-width: 900px) {
+  .experience-section {
+    padding: 56px 0;
+    margin-top: 0;
+  }
+
+  .experience-section h2 {
+    font-size: 40px;
+    line-height: 44px;
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+
   .experience-info-box {
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 70px;
+    margin-bottom: 50px;
   }
 
   .experience-info-in,
   .experience-desc {
     width: 100%;
-    padding-left: 10%;
+    padding-left: 28px;
     box-sizing: border-box;
   }
 
   .experience-timeline {
-    left: 0%;
-  }
-
-  .experience-container {
-    width: calc(100% - 25px);
+    left: 4px;
   }
 }
 
-@media only screen and (max-width: 600px) {
-  .experience-info {
-    margin: 0;
+@media only screen and (max-width: 500px) {
+  .experience-section {
+    padding: 44px 0;
   }
 
   .experience-section h2 {
-    width: 100%;
-    font-size: 45px;
-    line-height: 45px;
-    margin-top: 0px;
-  }
-
-  .experience-info-in {
-    gap: 0px;
+    font-size: 32px;
+    line-height: 36px;
+    margin-bottom: 36px;
   }
 
   .experience-info h3 {
-    font-size: 33px;
+    font-size: 28px;
   }
 
   .experience-info-in,
   .experience-desc {
-    padding-left: 5%;
-  }
-
-  .experience-section {
-    padding-top: 90px;
-    margin-top: -70px;
-    align-items: start;
-    place-items: inherit;
-    justify-content: left;
+    padding-left: 22px;
   }
 }

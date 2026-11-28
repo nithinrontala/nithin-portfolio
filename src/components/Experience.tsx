@@ -9,43 +9,65 @@ const experiences = [
     duration: "Mar 2026 – Present",
     year: "2026",
     bullets: [
-      "Contribute to software product development and enhancements, supporting application functionality, product improvements, and user experience.",
-      "Collaborate with engineering teams to develop and improve product capabilities within an established software development environment.",
-      "Support software issue analysis, debugging, and troubleshooting to maintain application reliability and functionality.",
-      "Participate in development workflows involving version control, code maintenance, and software engineering best practices.",
+      "Develop application features and maintain backend functionality using Java and JavaScript.",
+      "Implement OAuth 2.0 and OpenID Connect (OIDC) authentication, authorization, and secure identity integration workflows.",
+      "Integrate AI applications with external tools and services through Model Context Protocol (MCP).",
+      "Build and integrate REST APIs for application workflows and backend communication.",
+      "Execute API, functional, integration, and regression tests to validate application functionality.",
+      "Configure automated build and testing workflows using Jenkins, GitHub Actions, Git, and Maven.",
+      "Diagnose API failures, authentication issues, and application defects.",
     ],
-    tags: ["Java", "Python", "FastAPI", "REST APIs", "Debugging", "Git", "Product Development"],
+    tags: [
+      "Java",
+      "JavaScript",
+      "Spring Boot",
+      "OAuth 2.0 / OIDC",
+      "MCP",
+      "REST APIs",
+      "Jenkins",
+      "GitHub Actions",
+    ],
   },
   {
     role: "AI Developer",
     company: "Kautilya AI",
-    type: "Freelance",
+    type: "AI Automation",
     location: "Remote",
     duration: "Nov 2025 – Jan 2026",
     year: "2025",
     bullets: [
-      "Developed automation workflows for lead-generation processes, reducing repetitive manual operational tasks.",
-      "Implemented automation workflows for Snapchat and Google Ads to streamline advertising-related processes.",
-      "Translated operational requirements into functional automation workflows and supported their implementation.",
-      "Automated recurring marketing and lead-generation activities to improve operational efficiency.",
+      "Implemented Snapchat and Google Ads campaign automation workflows.",
+      "Designed automated workflows to streamline repetitive lead-generation activities.",
+      "Executed automation workflows, identified issues, and resolved operational failures.",
     ],
-    tags: ["Python", "Workflow Automation", "Google Ads API", "Lead Gen", "API Integration"],
+    tags: [
+      "Automation Workflows",
+      "Snapchat Ads",
+      "Google Ads",
+      "Lead Generation",
+      "Workflow Validation",
+    ],
   },
   {
-    role: "AI / ML Intern",
+    role: "AI / ML Developer",
     company: "BYOL Academy",
-    type: "Internship",
+    type: "AI / ML",
     location: "Remote",
-    duration: "Sep 2025 – Jan 2026",
+    duration: "Sep 2025 – Mar 2026",
     year: "2025",
     bullets: [
-      "Contributed to machine learning model development, testing, integration, and deployment for real-time AI/ML projects.",
-      "Developed an AI-based Humanizer Model to transform AI-generated content into natural and human-like language using NLP techniques.",
-      "Built and integrated ML processing pipelines supporting model inference and production use.",
-      "Contributed to model performance optimization and cloud deployment on AWS EC2.",
-      "Applied Python and machine learning techniques to develop practical AI solutions.",
+      "Developed and integrated AI/ML solutions for practical application requirements.",
+      "Created an AI Humanizer to transform AI-generated content into more natural and human-like language.",
+      "Built text transformation and inference workflows using Hugging Face Transformers and NLP techniques.",
+      "Optimized execution workflows and deployed the application on AWS EC2.",
     ],
-    tags: ["Python", "Hugging Face", "Transformers", "NLP", "AWS EC2", "ML Pipelines"],
+    tags: [
+      "Hugging Face Transformers",
+      "NLP",
+      "Machine Learning",
+      "AWS EC2",
+      "Cloud Deployment",
+    ],
   },
   {
     role: "Research Intern – Speech Lab",
@@ -55,12 +77,17 @@ const experiences = [
     duration: "Jul 2023 – Feb 2024",
     year: "2023",
     bullets: [
-      "Conducted research involving speech and text processing using TED Talks and complex presentation datasets.",
-      "Implemented sentence tokenization and text preprocessing techniques for NLP research workflows.",
-      "Prepared and processed speech and text datasets for downstream natural language analysis.",
-      "Supported research activities involving natural language and speech-processing techniques under senior faculty guidance.",
+      "Analyzed TED Talks and presentation datasets for NLP research.",
+      "Implemented sentence tokenization and text normalization techniques.",
+      "Prepared speech and text datasets for downstream natural language analysis.",
     ],
-    tags: ["NLP Research", "Speech Processing", "Tokenization", "Python", "Dataset Engineering"],
+    tags: [
+      "NLP Research",
+      "Speech Processing",
+      "Tokenization",
+      "Text Normalization",
+      "Dataset Preparation",
+    ],
   },
 ];
 
@@ -69,7 +96,7 @@ const Experience = () => {
     <div className="experience-section section-container" id="experience">
       <div className="experience-container">
         <h2>
-          Work <span>&</span>
+          Work <span>&amp;</span>
           <br /> Experience
         </h2>
         <div className="experience-info">

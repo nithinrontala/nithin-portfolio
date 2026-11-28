@@ -1,5 +1,8 @@
 .section-container {
   width: 1300px;
+  max-width: calc(100% - 140px);
+  margin-left: auto;
+  margin-right: auto;
 }
 .title,
 .para {
@@ -12,17 +15,18 @@
 @media only screen and (max-width: 1600px) {
   .section-container {
     width: 1200px;
-    max-width: calc(100% - 160px);
+    max-width: calc(100% - 140px);
   }
 }
 @media only screen and (max-width: 1400px) {
   .section-container {
-    width: 900px;
+    width: 1020px;
+    max-width: calc(100% - 120px);
   }
 }
 @media only screen and (max-width: 900px) {
   .section-container {
-    width: 500px;
-    max-width: var(--cWidth);
+    width: var(--cWidth);
+    max-width: 100%;
   }
 }
