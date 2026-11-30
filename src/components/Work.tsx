@@ -15,6 +15,7 @@ const projects: ShowcaseItem[] = [
     description:
       "A full-stack educational web application for discovering and applying to programs. Features multi-criteria dynamic filtering (category, duration, start date), an automated application submission workflow with confirmation emails, and a comprehensive counselor review workflow for application decisions.",
     image: "/images/learning-hub.png",
+    link: "https://github.com/nithinrontala/AI-HUB",
   },
   {
     title: "AI Humanizer",
@@ -30,6 +31,7 @@ const projects: ShowcaseItem[] = [
     description:
       "An AI-based NLP solution engineered to transform generated text into more natural and human-like language. Implements text transformation and inference workflows using Hugging Face Transformers and is deployed on AWS EC2 for cloud-based execution.",
     image: "/images/ai-humanizer.png",
+    link: "https://github.com/nithinrontala/humaniser",
   },
   {
     title: "Video Analytics",
@@ -48,6 +50,7 @@ const projects: ShowcaseItem[] = [
     description:
       "A deep learning computer vision model for facial attribute analysis that detects faces and predicts age groups and gender from images and video streams.",
     image: "/images/age-gender.png",
+    link: "https://github.com/nithinrontala/age_and_gender-prediction",
   },
 ];
 
