@@ -10,7 +10,7 @@ const patents: ShowcaseItem[] = [
     description:
       "Developed an improved artificial intelligence and machine learning algorithm to detect percentages of violence and non-violence from real-time CCTV monitoring feeds, enabling automated threat alerts with high inference speed.",
     image: "/images/violence.png",
-    link: "https://github.com/nithinrontala",
+    link: "https://search.patentassist.ai/patents/in/202341029626",
   },
 ];
 
